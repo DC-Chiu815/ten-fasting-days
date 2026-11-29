@@ -197,6 +197,23 @@ h2{text-align:center;color:#886b36}
 .day:active{background:#eee1c5}
 .day strong{display:block;font-size:22px;margin-bottom:7px}
 .day span{font-size:13px}
+.detail-image{
+ display:block;
+ width:min(100%,420px);
+ height:auto;
+ margin:18px auto;
+ border-radius:12px;
+ border:1px solid #dfcfad;
+ box-shadow:0 4px 14px rgba(87,69,45,.12);
+}
+.day-image{
+ display:block;
+ width:100%;
+ aspect-ratio:2/3;
+ object-fit:cover;
+ border-radius:8px;
+ margin:0 auto 10px;
+}
 .detail{
  display:none;
  background:#fffdf8;
@@ -362,6 +379,7 @@ footer{
   <div class="detail-date" id="detailSolar"></div>
   <h2 id="date"></h2>
   <h3 id="buddha"></h3>
+  <img class="detail-image" id="detailImage" alt="當日佛菩薩圖卡" loading="lazy">
   <p id="executor"></p>
   <p id="description"></p>
 
@@ -393,16 +411,16 @@ footer{
  農曆日期、佛菩薩聖號、當日執事、修持說明、除罪劫數
 */
 const data=[
- ["初一","南無定光王如來","善惡童子","恭敬持齋，念誦定光王如來聖號，清淨身心。","四十劫"],
- ["初八","南無藥師琉璃光如來","太子","恭敬持齋，念誦藥師琉璃光如來聖號，祈願身心安穩。","三十劫"],
+ ["初一","南無定光佛","善惡童子","恭敬持齋，念誦定光王如來聖號，清淨身心。","四十劫"],
+ ["初八","南無藥師佛","太子","恭敬持齋，念誦藥師琉璃光如來聖號，祈願身心安穩。","三十劫"],
  ["十四","南無賢劫千佛","察命伺錄","恭敬持齋，念誦賢劫千佛聖號，廣修善行。","一千劫"],
  ["十五","南無阿彌陀佛","五道大神","恭敬持齋，念誦阿彌陀佛聖號，發願求生淨土。","二百劫"],
  ["十八","南無觀世音菩薩","閻羅王","恭敬持齋，念誦觀世音菩薩聖號，學習慈悲。","九十劫"],
- ["二十三","南無盧舍那佛","天大將軍","恭敬持齋，念誦盧舍那佛聖號，發心修善。","一千劫"],
+ ["二十三","南無大勢至菩薩","天大將軍","恭敬持齋，念誦盧舍那佛聖號，發心修善。","一千劫"],
  ["二十四","南無地藏菩薩","帝釋","恭敬持齋，念誦地藏菩薩聖號，發願孝親報恩。","九十劫"],
  ["二十八","南無毘盧遮那佛","太山府君","恭敬持齋，念誦毘盧遮那佛聖號，培植清淨善根。","一千劫"],
  ["二十九","南無藥王藥上菩薩","四天王","恭敬持齋，念誦藥王藥上菩薩聖號，廣行善法。","七千劫"],
- ["三十","南無本師釋迦牟尼佛","天曹地府","恭敬持齋，念誦本師釋迦牟尼佛聖號，感念佛恩。","八千劫"]
+ ["三十","南無釋迦牟尼佛","天曹地府","恭敬持齋，念誦本師釋迦牟尼佛聖號，感念佛恩。","八千劫"]
 ];
 
 const fastingDays=[1,8,14,15,18,23,24,28,29,30];
@@ -625,6 +643,13 @@ data.forEach((item,index)=>{
  const btn=document.createElement("button");
  btn.className="day";
 
+ const image=document.createElement("img");
+ image.className="day-image";
+ image.src="images/"+["01_初一_南無定光佛.png","02_初八_南無藥師佛.png","03_十四_南無賢劫千佛.png","04_十五_南無阿彌陀佛.png","05_十八_南無觀世音菩薩.png","06_廿三_南無大勢至菩薩.png","07_廿四_南無地藏菩薩.png","08_廿八_南無毘盧遮那佛.png","09_廿九_南無藥王藥上菩薩.png","10_三十_南無釋迦牟尼佛.png"][index];
+ image.alt=item[1]+"圖卡";
+ image.loading="lazy";
+ btn.appendChild(image);
+
  const title=document.createElement("strong");
  title.textContent=item[0];
 
@@ -645,6 +670,8 @@ function showDay(index,solarDate){
 
  document.getElementById("date").textContent="農曆"+item[0];
  document.getElementById("buddha").textContent=item[1];
+ document.getElementById("detailImage").src="images/"+["01_初一_南無定光佛.png","02_初八_南無藥師佛.png","03_十四_南無賢劫千佛.png","04_十五_南無阿彌陀佛.png","05_十八_南無觀世音菩薩.png","06_廿三_南無大勢至菩薩.png","07_廿四_南無地藏菩薩.png","08_廿八_南無毘盧遮那佛.png","09_廿九_南無藥王藥上菩薩.png","10_三十_南無釋迦牟尼佛.png"][index];
+ document.getElementById("detailImage").alt=item[1]+"圖卡";
  document.getElementById("executor").textContent=
  "當日執事："+item[2];
  document.getElementById("description").textContent=item[3];

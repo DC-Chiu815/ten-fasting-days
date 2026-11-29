@@ -227,6 +227,17 @@ h2{text-align:center;color:#886b36}
 .detail h2{font-size:25px}
 .detail h3{color:#9b773a;font-size:21px}
 .detail-date{color:#9b8258;font-size:13px}
+.download-card{
+ display:inline-block;
+ margin:4px auto 16px;
+ padding:11px 28px;
+ border-radius:22px;
+ background:#a98b54;
+ color:#fff;
+ text-decoration:none;
+ font-size:15px;
+}
+.download-card:hover{background:#886b36}
 .practice{
  background:#f7f2e8;
  padding:15px;
@@ -380,7 +391,7 @@ footer{
   <h2 id="date"></h2>
   <h3 id="buddha"></h3>
   <img class="detail-image" id="detailImage" alt="當日佛菩薩圖卡" loading="lazy">
-  <p id="executor"></p>
+  <a class="download-card" id="downloadCard" href="#" download>下載圖卡</a>
   <p id="description"></p>
 
   <div class="practice">
@@ -670,10 +681,12 @@ function showDay(index,solarDate){
 
  document.getElementById("date").textContent="農曆"+item[0];
  document.getElementById("buddha").textContent=item[1];
- document.getElementById("detailImage").src="images/"+["01_初一_南無定光佛.png","02_初八_南無藥師佛.png","03_十四_南無賢劫千佛.png","04_十五_南無阿彌陀佛.png","05_十八_南無觀世音菩薩.png","06_廿三_南無大勢至菩薩.png","07_廿四_南無地藏菩薩.png","08_廿八_南無毘盧遮那佛.png","09_廿九_南無藥王藥上菩薩.png","10_三十_南無釋迦牟尼佛.png"][index];
+ const cardImage="images/"+["01_初一_南無定光佛.png","02_初八_南無藥師佛.png","03_十四_南無賢劫千佛.png","04_十五_南無阿彌陀佛.png","05_十八_南無觀世音菩薩.png","06_廿三_南無大勢至菩薩.png","07_廿四_南無地藏菩薩.png","08_廿八_南無毘盧遮那佛.png","09_廿九_南無藥王藥上菩薩.png","10_三十_南無釋迦牟尼佛.png"][index];
+ document.getElementById("detailImage").src=cardImage;
  document.getElementById("detailImage").alt=item[1]+"圖卡";
- document.getElementById("executor").textContent=
- "當日執事："+item[2];
+ const downloadLink=document.getElementById("downloadCard");
+ downloadLink.href=cardImage;
+ downloadLink.download=cardImage.split("/").pop();
  document.getElementById("description").textContent=item[3];
 
  document.getElementById("merit").textContent=
